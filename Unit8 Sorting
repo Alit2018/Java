@@ -1,0 +1,20 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Enter numbers separated by spaces:");
+
+        // 1. Read and store the original array first
+        int[] original = Arrays.stream(new Scanner(System.in).nextLine().trim().split("\\s+"))
+                               .mapToInt(Integer::parseInt)
+                               .toArray();
+
+        // 2. Create a new sorted array without modifying 'original' (like Python's sorted())
+        int[] sorted = Arrays.stream(original)
+                             .sorted()
+                             .toArray();
+
+        // 3. Print both arrays
+        System.out.println("Original: " + Arrays.toString(original));
+        System.out.println("Sorted:   " + Arrays.toString(sorted));
